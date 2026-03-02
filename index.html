@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>In Memory of Iyona Charles</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      touch-action: manipulation;
+    }
+    h1 {
+      font-size: 3.2rem;
+      margin: 0.4em 0;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+    .dates {
+      font-size: 1.4rem;
+      color: #888;
+      margin: 0.6em 0 1.8em;
+    }
+    .section {
+      cursor: pointer;
+      transition: transform 0.2s, filter 0.3s;
+      margin: 1.5em 0 0.5em;
+    }
+    .section:hover {
+      transform: scale(1.03);
+      filter: brightness(1.1);
+    }
+    .portrait {
+      max-width: 280px;
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(200, 50, 50, 0.2);
+      border: 2px solid #333;
+    }
+    .footer-note {
+      font-size: 1.1rem;
+      color: #ff5555;
+      margin: 0.6em 0 2em;
+      font-style: italic;
+      max-width: 90%;
+    }
+    .timer {
+      font-size: 2.8rem;
+      font-weight: bold;
+      color: #ff5555;
+      background: rgba(40, 20, 20, 0.6);
+      padding: 1.2em 1.8em;
+      border-radius: 12px;
+      border: 1px solid #333;
+      box-shadow: 0 0 25px rgba(200, 50, 50, 0.15);
+      min-width: 320px;
+    }
+    .timer span {
+      display: inline-block;
+      min-width: 80px;
+    }
+    .label {
+      font-size: 0.9rem;
+      color: #aaa;
+      margin-top: 0.4em;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .message {
+      max-width: 620px;
+      font-size: 1.3rem;
+      line-height: 1.6;
+      margin: 2.5em 1em 1em;
+      color: #ccc;
+    }
+    .note {
+      font-style: italic;
+      color: #ff5555;
+      margin-top: 0.8em;
+    }
+    footer {
+      position: absolute;
+      bottom: 1.5em;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    #audio-container {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      z-index: 10;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>In Memory of Iyona Charles</h1>
+  <div class="dates">Born sometime – Still breathing (unfortunately)</div>
+
+  <div class="section" onclick="unlockAudio()">
+    <img src="https://cdn.discordapp.com/attachments/1473438939741159535/1477864229351461105/IMG_4489.png?ex=69a64fd1&is=69a4fe51&hm=bdedb81c19f2820a1fa9eff082df5539917efcab8f515ba03d540ff0c4f42bcc&" alt="Iyona Charles - last seen being insufferable" class="portrait">
+    <div class="footer-note">Click Iyona's image to pay your disrespects</div>
+  </div>
+
+  <div class="timer" id="timer">
+    <span id="days">0</span>d
+    <span id="hours">00</span>h
+    <span id="minutes">00</span>m
+    <span id="seconds">00</span>s
+    <div class="label">since we last had to deal with her bullshit</div>
+  </div>
+
+  <div class="message">
+    Iyona was that chick who thought the world revolved around her drama.<br>
+    Always yapping, always stirring shit, fake deep quotes and victim vibes on repeat.<br>
+    Thirsty for attention like it was oxygen, but brought nothing but noise and headaches.<br>
+    Group chats went peaceful the moment she dipped.<br>
+    <span class="note">Last seen: March 02, 2026. Don't come back. We're good without the chaos.</span>
+  </div>
+
+  <!-- Bob Marley - Three Little Birds (official animated video) - looped, starts muted -->
+  <div id="audio-container">
+    <iframe id="player" 
+      src="https://www.youtube.com/embed/HNBCVM4KbUM?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=HNBCVM4KbUM&playsinline=1&controls=0" 
+      frameborder="0" 
+      allow="autoplay; encrypted-media; playsinline" 
+      allowfullscreen></iframe>
+  </div>
+
+  <script>
+    // Timer script - last seen time (update the date here if needed)
+    const lossDate = new Date('2026-03-02T12:00:00Z'); // midday today, tweak as you want
+
+    function updateTimer() {
+      const now = new Date();
+      let diff = now - lossDate;
+
+      if (diff < 0) {
+        document.getElementById('days').textContent = '0';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff -= days * (1000 * 60 * 60 * 24);
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff -= hours * (1000 * 60 * 60);
+
+      const minutes = Math.floor(diff / (1000 * 60));
+      diff -= minutes * (1000 * 60);
+
+      const seconds = Math.floor(diff / 1000);
+
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+      document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+      document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // YouTube player API for unmuting on interaction
+    let player;
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        events: {
+          'onReady': onPlayerReady
+        }
+      });
+    }
+
+    function onPlayerReady(event) {
+      setTimeout(() => {
+        if (player && player.unMute) {
+          player.unMute();
+          player.setVolume(40);
+        }
+      }, 2500);
+    }
+
+    function unlockAudio() {
+      if (player && player.unMute) {
+        player.unMute();
+        player.setVolume(50);
+      }
+    }
+
+    // Fallback unlock triggers
+    document.addEventListener('touchstart', unlockAudio, {once: true, passive: true});
+    document.addEventListener('mousemove', unlockAudio, {once: true});
+    document.addEventListener('keydown', unlockAudio, {once: true});
+    document.addEventListener('scroll', unlockAudio, {once: true});
+
+    // Load YT API
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    var firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+  </script>
+
+</body>
+</html>
